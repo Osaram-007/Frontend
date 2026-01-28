@@ -1,0 +1,51 @@
+.category-section {
+  padding: 40px 60px;
+}
+
+.section-title{
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.product-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+/* scrollbar hide */
+.product-row::-webkit-scrollbar {
+  display: none;
+}
+.product-row {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-card h4 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+}
+
+.product-card p {
+  color: #2e7d32;
+  font-weight: 600;
+}
+.product-card {
+  min-width: 280px;   /* card ka fixed width */
+  flex-shrink: 0;     /* 🔥 THIS IS THE KEY */
+}

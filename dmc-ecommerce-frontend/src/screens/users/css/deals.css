@@ -1,0 +1,37 @@
+.deals-container {
+  background: #fff;
+  padding: 20px;
+  margin: 20px;
+}
+
+.deals-container h4 {
+  margin-bottom: 15px;
+}
+
+.deals-row {
+  display:flex;
+  gap: 25px;
+  overflow-x:auto;
+}
+
+.deal-card {
+  min-width: 180px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.deal-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.deal-card h6 {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.deal-card p {
+  color: green;
+  font-weight: 600;
+}

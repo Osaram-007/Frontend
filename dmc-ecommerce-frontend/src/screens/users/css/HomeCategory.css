@@ -1,0 +1,40 @@
+.category-wrapper {
+  display: flex;
+  /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+  gap: 20px;
+  padding: 40px;
+}
+
+.category-card {
+  width: 300px;
+  cursor: pointer;
+  background: rgb(215, 218, 218);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.category-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.category-info {
+  padding: 15px;
+}
+
+.category-info h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.category-info span {
+  color: #ff3f6c; /* Myntra pink 😉 */
+  font-weight: 600;
+}

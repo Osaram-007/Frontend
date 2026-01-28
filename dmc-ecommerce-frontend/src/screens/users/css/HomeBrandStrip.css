@@ -1,0 +1,43 @@
+.brand-strip-container {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  background: #fff;
+}
+
+.brand-carousel {
+  width: 65%;
+}
+
+.brand-card img {
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.brand-info {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-info h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.brand-info p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.brand-info button {
+  width: fit-content;
+  padding: 10px 20px;
+  background: #ff3f6c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
