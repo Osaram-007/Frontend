@@ -1,40 +1,79 @@
 .category-wrapper {
-  display: flex;
-  /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
-  gap: 20px;
-  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .category-card {
-  width: 300px;
-  cursor: pointer;
-  background: rgb(215, 218, 218);
-  border-radius: 12px;
+  position: relative;
+  height: 350px;
+  border-radius: var(--border-radius-lg);
   overflow: hidden;
-  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.category-image {
+  width: 100%;
+  height: 100%;
 }
 
 .category-image img {
   width: 100%;
-  height: 260px;
+  height: 100%;
   object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.1);
 }
 
 .category-info {
-  padding: 15px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-info {
+  transform: translateY(0);
 }
 
 .category-info h3 {
-  font-size: 18px;
-  margin-bottom: 6px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: white;
 }
 
 .category-info span {
-  color: #ff3f6c; /* Myntra pink 😉 */
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease 0.1s;
+  display: inline-block;
+  color: var(--accent-color);
+}
+
+.category-card:hover .category-info span {
+  opacity: 1;
+  transform: translateY(0);
 }

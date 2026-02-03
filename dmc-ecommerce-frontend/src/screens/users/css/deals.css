@@ -1,37 +1,91 @@
 .deals-container {
-  background: #fff;
-  padding: 20px;
-  margin: 20px;
+  background: transparent;
+  padding: 2rem 0;
+  margin: 2rem 0;
+  position: relative;
 }
 
 .deals-container h4 {
-  margin-bottom: 15px;
+  margin-bottom: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  padding-left: 1rem;
 }
 
 .deals-row {
-  display:flex;
-  gap: 25px;
-  overflow-x:auto;
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1rem;
+  scroll-behavior: smooth;
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+.deals-row::-webkit-scrollbar {
+  display: none;
+  /* Chrome Safari */
 }
 
 .deal-card {
-  min-width: 180px;
+  min-width: 220px;
+  background: var(--surface-color);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
   text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.deal-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
 }
 
 .deal-card img {
-  width: 150px;
-  height: 150px;
+  width: 100%;
+  height: 180px;
   object-fit: contain;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.deal-card:hover img {
+  transform: scale(1.05);
 }
 
 .deal-card h6 {
-  margin-top: 10px;
-  font-size: 14px;
+  margin: 0.5rem 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .deal-card p {
-  color: green;
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Optional "Sale" badge if you pass it */
+.deal-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--accent-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
   font-weight: 600;
 }

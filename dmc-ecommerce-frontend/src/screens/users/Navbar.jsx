@@ -1,10 +1,21 @@
-// import { Container, Navbar } from "react-bootstrap";
-import { useState } from "react";
-import "./css/NavbarStyle.css"
+import { useState, useEffect } from "react";
+import "./css/NavbarStyle.css";
 import { Link, useNavigate } from "react-router";
+import { ShoppingCart, Menu as MenuIcon, Search as SearchIcon, Close, ExpandMore } from "@mui/icons-material";
 
 function MyNavbar() {
   const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // Handle scroll for glass effect intensity
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const categories = [
     { id: 1, name: "Mens" },
@@ -14,27 +25,32 @@ function MyNavbar() {
     { id: 5, name: "Kids" },
   ];
 
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const cart = () => {
     navigate("/cart");
   };
+
   return (
-    <nav class="navbar">
-      <div class="container-fluid navbar-container">
-        <div class="left">
-          <div class="navbar-brand">
+    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
+      <div className="navbar-container">
+
+        {/* Left Section: Brand & Categories */}
+        <div className="left">
+          <Link to="/" className="navbar-brand">
             <h3>SHOPINFI</h3>
-          </div>
+          </Link>
 
           <div className="dropdown">
-            <button className="dropdown-btn">Categories ▼</button>
+            <button className="dropdown-btn">
+              Categories <ExpandMore fontSize="small" />
+            </button>
 
             <div className="dropdown-content">
               {categories.map((category) => (
                 <Link
                   key={category.id}
                   to={`/category/${category.id}/${category.name}`}
-                  className="dropdown-item">
+                  className="dropdown-item"
+                >
                   {category.name}
                 </Link>
               ))}
@@ -42,72 +58,64 @@ function MyNavbar() {
           </div>
         </div>
 
-        <div className="d-flex">
+        {/* Center Section: Search */}
+        <div className="search-wrapper">
+          <SearchIcon sx={{ color: 'var(--text-secondary)' }} />
           <input
-            className="form-control me-2 mr-2"
+            className="search-input"
             type="search"
-            placeholder="Search"
+            placeholder="Search for products..."
             aria-label="Search"
           />
-          <button className="btn btn-outline-dark ">Search</button>
-          {/* mr-4 */}
+          <button className="search-btn">Search</button>
         </div>
 
-        <div class="right-icons">
-          <img
-            src="/src/assets/cart.png"
-            width="30"
-            height="30"
-            onClick={cart}
-          />
-          <img
-            src="/src/assets/menu.png"
-            width="30"
-            height="30"
+        {/* Right Section: Icons */}
+        <div className="right-icons">
+          <button className="icon-btn" onClick={cart} aria-label="Cart">
+            <ShoppingCart />
+          </button>
+
+          <button
+            className="icon-btn"
             onClick={() => setDrawerOpen(true)}
-            style={{ cursor: "pointer" }}
-          />
+            aria-label="Menu"
+          >
+            <MenuIcon />
+          </button>
+
+          {/* Drawer */}
           <div className={`drawer-right ${drawerOpen ? "open" : ""}`}>
             <div className="drawer-header">
               <h3>Menu</h3>
-
               <button
                 className="drawer-close"
-                onClick={() => setDrawerOpen(false)}>
-                ×
+                onClick={() => setDrawerOpen(false)}
+              >
+                <Close />
               </button>
             </div>
 
             <div className="drawer-links">
-              <Link to="/" onClick={() => setDrawerOpen(false)}>
-                <p>Home</p>
-              </Link>
-              <Link to="/aboutus">
-                <p>About Us</p>
-              </Link>
-              <Link to="/orders">
-                <p>Orders</p>
-              </Link>
-              <Link to="/profile">
-                <p>Profile</p>
-              </Link>
-              <Link to="/help">
-                <p>Help</p>
-              </Link>
-              <Link>
-                <p>Logout</p>
-              </Link>
+              <Link to="/" onClick={() => setDrawerOpen(false)}>Home</Link>
+              <Link to="/aboutus">About Us</Link>
+              <Link to="/orders">Orders</Link>
+              <Link to="/profile">Profile</Link>
+              <Link to="/help">Help</Link>
+              <Link to="/logout">Logout</Link>
             </div>
           </div>
 
           {drawerOpen && (
             <div
               className="drawer-overlay"
-              onClick={() => setDrawerOpen(false)}></div>
+              onClick={() => setDrawerOpen(false)}
+            ></div>
           )}
         </div>
       </div>
     </nav>
   );
 }
+
 export default MyNavbar;
